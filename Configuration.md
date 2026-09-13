@@ -27,6 +27,12 @@ created on first save.
 | `hfToken` | (empty) | optional HF token for downloads; redacted to `********` in API responses |
 | `buildCommand` | cmake/Ninja one-liner | engine rebuild command (Rebuild engine button) |
 | `coderWorkspace` | (empty) | default Coder mode workspace |
+| `coderSafeMode` | `true` | refuse a fixed set of clearly destructive shell command patterns |
+| `coderSandbox` | (per-machine) | wrap the agent shell in `bwrap` (workspace read-write, host read-only) |
+| `coderCommitApproval` | `false` | require explicit human sign-off before the agent commits |
+
+All three toggle from Settings > Safety & Permissions (see [[Screens]]) and persist
+to `config.json` the same way the fields above do.
 
 ## Environment overrides
 
